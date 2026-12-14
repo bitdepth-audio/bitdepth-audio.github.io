@@ -45,6 +45,25 @@ body {
 
 a {
   color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
 
 code,
@@ -111,6 +130,7 @@ nav a {
 
 nav a:hover {
   color: var(--accent);
+  text-decoration: underline;
 }
 
 /* hero */
@@ -156,7 +176,8 @@ h1 {
   text-decoration: none;
 }
 
-.btn:hover {
+.btn:hover,
+.btn:focus-visible {
   border-color: var(--accent);
   background: var(--accent);
   color: #fff;
@@ -165,6 +186,10 @@ h1 {
 .btn-ghost {
   background: transparent;
   color: var(--ink);
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .window {
@@ -211,6 +236,15 @@ h1 {
 
 .window-bar em a {
   color: inherit;
+  text-decoration: underline;
+}
+
+.window-bar em a:hover {
+  color: var(--win-ink);
+}
+
+.window a:focus-visible {
+  outline-color: var(--win-n);
 }
 
 .window .k { color: var(--win-k); }
@@ -442,8 +476,15 @@ blockquote {
   text-decoration: none;
 }
 
-.routes a:hover {
+.routes a:hover,
+.routes a:focus-visible {
   border-color: var(--accent);
+  background: var(--paper-2);
+}
+
+.routes a:hover strong,
+.routes a:focus-visible strong {
+  color: var(--accent);
 }
 
 .routes strong {

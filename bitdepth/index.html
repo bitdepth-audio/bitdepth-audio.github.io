@@ -36,7 +36,9 @@
 html, body { height: 100%; overflow: hidden; }
 body { background: var(--ground); color: var(--fg); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+a, button { transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease, filter .15s ease; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } a:hover, a:active, button:active { transform: none !important; } }
 .wait .page { opacity: 0; }
 .page { transition: opacity .25s ease; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 20px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: clamp(10px, 2vh, 18px); max-width: 1480px; margin: 0 auto; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -44,7 +46,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline
 .brand svg { width: 24px; height: 24px; }
 .tag { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .btn { display: inline-flex; align-items: baseline; gap: 10px; border-radius: 7px; padding: 12px 18px; font: 600 15px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; border: 0; cursor: pointer; box-shadow: 0 0 24px color-mix(in srgb, var(--teal) 35%, transparent); white-space: nowrap; }
-.btn:hover { filter: brightness(1.08); }
+.btn:hover, .btn:focus-visible { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 0 36px color-mix(in srgb, var(--teal) 55%, transparent); }
+.btn:active { transform: translateY(0); filter: brightness(.95); }
+.btn span { font-weight: 500; opacity: .8; }
 .main { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 18px); min-height: 0; }
 .pitch { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(20px, 4vw, 56px); row-gap: 8px; align-items: end; min-height: 0; }
 .pitch .tag { grid-column: 1 / -1; }
@@ -64,7 +68,10 @@ h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(
 .bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
 .chip { min-width: 9ch; text-align: center; font: 12px/1 var(--mono); padding: 5px 8px; border-radius: 4px; background: var(--raise); color: var(--dim); font-variant-numeric: tabular-nums; }
 .play { width: 34px; height: 26px; border-radius: 5px; border: 0; background: var(--raise); cursor: pointer; display: grid; place-items: center; }
+.play:hover { background: var(--line); }
 .play.on { background: var(--teal); }
+.play.on:hover { filter: brightness(1.1); }
+.play:active, .sq:active { transform: scale(.94); }
 .play svg { width: 12px; height: 12px; fill: var(--fg); }
 .play.on svg { fill: #04110f; }
 .bar .grow { flex: 1; }
@@ -77,6 +84,7 @@ h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(
 .head { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 0; background: var(--panel); border-right: 1px solid var(--line); border-left: 3px solid var(--c); min-width: 0; }
 .head b { flex: 1; font: 600 14px/1.2 var(--body); padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sq { width: 20px; height: 16px; border-radius: 3px; border: 1px solid var(--line); background: var(--raise); font: 10px/1 var(--body); color: var(--dim); cursor: pointer; padding: 0; }
+.sq:hover { border-color: var(--dim); color: var(--fg); }
 .sq.m.on { background: var(--amber); border-color: var(--amber); color: #120c00; }
 .sq.s.on { background: #5684ff; border-color: #5684ff; color: #fff; }
 .lane { position: relative; background: var(--ground); overflow: hidden; }
