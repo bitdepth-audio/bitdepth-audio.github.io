@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The hero's code is the `stave` crate's own example at a release tag.
 
-That example is a doctest in stave-dsp/stave (crates/stave/src/lib.rs),
+That example is a doctest in bitdepth-audio/stave (crates/stave/src/lib.rs),
 compiled and run by the framework's CI, so the code on this page builds
 against the release it names. This script copies it into index.html,
 between the `hero:begin` and `hero:end` markers, highlighted with the
@@ -20,7 +20,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-REPO = "stave-dsp/stave"
+REPO = "bitdepth-audio/stave"
 SOURCE = "crates/stave/src/lib.rs"
 PAGE = Path(__file__).resolve().parent.parent / "index.html"
 BLOCK = re.compile(r"<!-- hero:begin [^>]*-->.*?<!-- hero:end -->", re.S)
